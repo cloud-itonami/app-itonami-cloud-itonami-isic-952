@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-952
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.repairshopcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-952")
+  (:iri-base "https://itonami.cloud/ns/repair-shop-coordination#")
+
+  (class :repair-shop-coordination/RepairIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :repair-shop-coordination/intakeId)
+    (:required [:repair-shop-coordination/intakeId :repair-shop-coordination/itemDescription :repair-shop-coordination/itemCategory :repair-shop-coordination/intakeTimestamp :repair-shop-coordination/scheduledRepairDate :repair-shop-coordination/priorityLevel :repair-shop-coordination/isUrgent])
+    (:invariant "Every repair intake must have a valid item description and a scheduled repair date before proceeding to the advise phase.")
+    (:meaning "governor"))
+
+  (class :repair-shop-coordination/RepairItem
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :repair-shop-coordination/itemId)
+    (:required [:repair-shop-coordination/itemId :repair-shop-coordination/itemCondition :repair-shop-coordination/currentPhase :repair-shop-coordination/verificationStatus :repair-shop-coordination/lastUpdated :repair-shop-coordination/repairCompleted :repair-shop-coordination/intakeId])
+    (:invariant "Hard governance checks are non-overridable; isOverridePermitted is always false and any failed check must result in hold or escalate.")
+    (:meaning "governor"))
+
+  (class :repair-shop-coordination/PartsSupply
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :repair-shop-coordination/supplyId)
+    (:required [:repair-shop-coordination/supplyId :repair-shop-coordination/partName :repair-shop-coordination/quantityNeeded :repair-shop-coordination/isAvailable :repair-shop-coordination/estimatedArrival :repair-shop-coordination/supplierName :repair-shop-coordination/itemId])
+    (:invariant "Only one phase may be active at a time; activating a new phase deactivates the previous one.")
+    (:meaning "governor"))
+
+  (class :repair-shop-coordination/GovernanceCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :repair-shop-coordination/checkId)
+    (:required [:repair-shop-coordination/checkId :repair-shop-coordination/checkType :repair-shop-coordination/checkResult :repair-shop-coordination/checkTimestamp :repair-shop-coordination/isOverridePermitted :repair-shop-coordination/reasoning :repair-shop-coordination/itemId])
+    (:invariant "Ledger entries are append-only and immutable; no existing entry may be modified or deleted after creation.")
+    (:meaning "store"))
+
+  (class :repair-shop-coordination/WorkflowPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :repair-shop-coordination/phaseId)
+    (:required [:repair-shop-coordination/phaseId :repair-shop-coordination/phaseName :repair-shop-coordination/autoCommitOperations :repair-shop-coordination/escalationOperations :repair-shop-coordination/isActive :repair-shop-coordination/activatedAt])
+    (:invariant "A part cannot be reserved for an item unless it is marked as available or has a confirmed estimated arrival date.")
+    (:meaning "store"))
+
+  (class :repair-shop-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:repair-shop-coordination/DomainGovernedArtifact])
+    (:primary-key :repair-shop-coordination/ledgerEntryId)
+    (:required [:repair-shop-coordination/ledgerEntryId :repair-shop-coordination/operationName :repair-shop-coordination/entryTimestamp :repair-shop-coordination/outcome :repair-shop-coordination/confidenceScore :repair-shop-coordination/isImmutable :repair-shop-coordination/phaseId :repair-shop-coordination/checkId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only ledger entry recording state transitions and decisions for transparency."))
+
+  (relation :repair-shop-coordination/intakeForItem
+    (:from :repair-shop-coordination/RepairIntake)
+    (:to :repair-shop-coordination/RepairItem)
+    (:foreign-key :repair-shop-coordination/intakeId))
+
+  (relation :repair-shop-coordination/itemRequiresSupply
+    (:from :repair-shop-coordination/RepairItem)
+    (:to :repair-shop-coordination/PartsSupply)
+    (:foreign-key :repair-shop-coordination/itemId))
+
+  (relation :repair-shop-coordination/itemSubjectToCheck
+    (:from :repair-shop-coordination/RepairItem)
+    (:to :repair-shop-coordination/GovernanceCheck)
+    (:foreign-key :repair-shop-coordination/itemId))
+
+  (relation :repair-shop-coordination/phaseGovernsOperation
+    (:from :repair-shop-coordination/WorkflowPhase)
+    (:to :repair-shop-coordination/AuditLedgerEntry)
+    (:foreign-key :repair-shop-coordination/phaseId))
+
+  (relation :repair-shop-coordination/checkRecordedInLedger
+    (:from :repair-shop-coordination/GovernanceCheck)
+    (:to :repair-shop-coordination/AuditLedgerEntry)
+    (:foreign-key :repair-shop-coordination/checkId))
+
+  (action :repair-shop-coordination/schedule-repair-intake
+    (:target :repair-shop-coordination/RepairIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new repair intake record, scheduling the item for repair and assigning priority."))
+
+  (action :repair-shop-coordination/advance-item-phase
+    (:target :repair-shop-coordination/RepairItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition the item's workflow phase forward through the state graph (intake → advise → govern → decide)."))
+
+  (action :repair-shop-coordination/record-governance-check
+    (:target :repair-shop-coordination/GovernanceCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute and record a hard governance check against an item, with no override capability."))
+
+  (action :repair-shop-coordination/reserve-parts-supply
+    (:target :repair-shop-coordination/PartsSupply)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reserve a required part for an item's repair, updating availability status."))
+
+  (action :repair-shop-coordination/append-audit-entry
+    (:target :repair-shop-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable entry to the audit ledger recording an operation outcome."))
+
+  (action :repair-shop-coordination/activate-workflow-phase
+    (:target :repair-shop-coordination/WorkflowPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate a new rollout phase, determining which operations auto-commit and which escalate."))
+
+)
