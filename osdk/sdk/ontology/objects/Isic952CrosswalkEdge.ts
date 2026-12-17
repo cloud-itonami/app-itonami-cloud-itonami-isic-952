@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic952ConceptNode } from './Isic952ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WorkflowPhase {
+export namespace Isic952CrosswalkEdge {
   export type PropertyKeys =
-    | 'activatedAt'
-    | 'autoCommitOperations'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'escalationOperations'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'phaseId'
-    | 'phaseName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic952ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activatedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AutoCommitOperations'
+     *   display name: 'ConceptNodeId'
      */
-    readonly autoCommitOperations: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace WorkflowPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EscalationOperations'
+     *   display name: 'EgressPermitted'
      */
-    readonly escalationOperations: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace WorkflowPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace WorkflowPhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WorkflowPhase, WorkflowPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic952CrosswalkEdge, Isic952CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkflowPhase.Props = keyof WorkflowPhase.Props,
-  > = $Osdk.Instance<WorkflowPhase, OPTIONS, K>;
+    K extends keyof Isic952CrosswalkEdge.Props = keyof Isic952CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic952CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkflowPhase.Props = keyof WorkflowPhase.Props,
+    K extends keyof Isic952CrosswalkEdge.Props = keyof Isic952CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WorkflowPhase extends $ObjectTypeDefinition {
+export interface Isic952CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WorkflowPhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Isic952CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WorkflowPhase.ObjectSet;
-    props: WorkflowPhase.Props;
-    linksType: WorkflowPhase.Links;
-    strictProps: WorkflowPhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'WorkflowPhase';
-    description: 'A rollout phase (0–3) defining which operations auto-commit and which require escalation.';
-    displayName: 'Workflow Phase';
+    objectSet: Isic952CrosswalkEdge.ObjectSet;
+    props: Isic952CrosswalkEdge.Props;
+    linksType: Isic952CrosswalkEdge.Links;
+    strictProps: Isic952CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic952CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-952 concepts to external registries.';
+    displayName: 'ISIC-952 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface WorkflowPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic952ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AutoCommitOperations'
+       *   display name: 'ConceptNodeId'
        */
-      autoCommitOperations: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface WorkflowPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EscalationOperations'
+       *   display name: 'EgressPermitted'
        */
-      escalationOperations: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface WorkflowPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface WorkflowPhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WorkflowPhase';
+    rid: 'ri.Isic952CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WorkflowPhase = {
+export const Isic952CrosswalkEdge = {
   type: 'object',
-  apiName: 'WorkflowPhase',
+  apiName: 'Isic952CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WorkflowPhase',
+    rid: 'ri.Isic952CrosswalkEdge',
   },
-} satisfies WorkflowPhase & { internalDoNotUseMetadata: { rid: string } } as WorkflowPhase;
+} satisfies Isic952CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic952CrosswalkEdge;

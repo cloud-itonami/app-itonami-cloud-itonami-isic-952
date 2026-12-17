@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isic-952
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isic952.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-952")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 3779)
+    (:md/sha256 "af7e981032460e4de691ce27f8b9ffdf1bd109e7844ca5de94f3e0d41a37cd09"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 3308)
+    (:md/sha256 "a168d77c8d9299e51bfab76e92f1d51f689094b6a569ff3a36cc877f13cce4e4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 5056)
+    (:md/sha256 "d405ca0d24cb4d09585bf0130d058001db4396e57f776dc84d389930e24bb1f7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 1236)
+    (:md/sha256 "6da0a6722eeb37effc766a6ead60fd8e66f855dde2df9b87a8fbc6fa1ee4988c"))
+
+)
