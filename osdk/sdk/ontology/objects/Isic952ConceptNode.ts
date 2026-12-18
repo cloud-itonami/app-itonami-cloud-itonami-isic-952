@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepairItem } from './RepairItem.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic952SchemeEntry } from './Isic952SchemeEntry.js';
+import type { Isic952CrosswalkEdge } from './Isic952CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,52 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernanceCheck {
+export namespace Isic952ConceptNode {
   export type PropertyKeys =
-    | 'checkId'
-    | 'checkResult'
-    | 'checkTimestamp'
-    | 'checkType'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOverridePermitted'
-    | 'itemId'
-    | 'reasoning'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly item: $SingleLinkAccessor<RepairItem>;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly crosswalkEdges: Isic952CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic952SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly checkId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckResult'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkResult: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckTimestamp'
+     *   display name: 'ClassificationCode'
      */
-    readonly checkTimestamp: $PropType['timestamp'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly checkType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +91,33 @@ export namespace GovernanceCheck {
     /**
      *   property status: active
      *
-     *   display name: 'IsOverridePermitted'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isOverridePermitted: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly itemId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Reasoning'
+     *   display name: 'ParentConceptCode'
      */
-    readonly reasoning: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace GovernanceCheck {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernanceCheck, GovernanceCheck.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic952ConceptNode, Isic952ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceCheck.Props = keyof GovernanceCheck.Props,
-  > = $Osdk.Instance<GovernanceCheck, OPTIONS, K>;
+    K extends keyof Isic952ConceptNode.Props = keyof Isic952ConceptNode.Props,
+  > = $Osdk.Instance<Isic952ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceCheck.Props = keyof GovernanceCheck.Props,
+    K extends keyof Isic952ConceptNode.Props = keyof Isic952ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernanceCheck extends $ObjectTypeDefinition {
+export interface Isic952ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernanceCheck';
-  primaryKeyApiName: 'checkId';
+  apiName: 'Isic952ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernanceCheck.ObjectSet;
-    props: GovernanceCheck.Props;
-    linksType: GovernanceCheck.Links;
-    strictProps: GovernanceCheck.StrictProps;
-    requiredProps: 'checkId';
-    apiName: 'GovernanceCheck';
-    description: 'A hard governance check performed by the governor module — no overrides permitted.';
-    displayName: 'Governance Check';
+    objectSet: Isic952ConceptNode.ObjectSet;
+    props: Isic952ConceptNode.Props;
+    linksType: Isic952ConceptNode.Links;
+    strictProps: Isic952ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic952ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-952 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,43 +169,43 @@ export interface GovernanceCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      item: $ObjectMetadata.Link<RepairItem, false>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic952CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic952SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checkId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckId'
+       *   display name: 'CanonicalLabel'
        */
-      checkId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckResult'
+       *   display name: 'CanonicalTargetId'
        */
-      checkResult: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckTimestamp'
+       *   display name: 'ClassificationCode'
        */
-      checkTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckType'
+       *   display name: 'ConceptNodeId'
        */
-      checkType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +233,33 @@ export interface GovernanceCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOverridePermitted'
+       *   display name: 'HierarchyDepth'
        */
-      isOverridePermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemId'
+       *   display name: 'OntologyVerificationState'
        */
-      itemId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Reasoning'
+       *   display name: 'ParentConceptCode'
        */
-      reasoning: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface GovernanceCheck extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernanceCheck';
+    rid: 'ri.Isic952ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'checkId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernanceCheck = {
+export const Isic952ConceptNode = {
   type: 'object',
-  apiName: 'GovernanceCheck',
+  apiName: 'Isic952ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checkId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernanceCheck',
+    rid: 'ri.Isic952ConceptNode',
   },
-} satisfies GovernanceCheck & { internalDoNotUseMetadata: { rid: string } } as GovernanceCheck;
+} satisfies Isic952ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic952ConceptNode;

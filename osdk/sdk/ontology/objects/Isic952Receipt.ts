@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepairItem } from './RepairItem.js';
+import type { Isic952SchemeEntry } from './Isic952SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RepairIntake {
+export namespace Isic952Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'intakeTimestamp'
-    | 'isUrgent'
-    | 'itemCategory'
-    | 'itemDescription'
-    | 'priorityLevel'
-    | 'scheduledRepairDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly intakeRecords: RepairItem.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic952SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +70,39 @@ export namespace RepairIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemCategory'
+     *   display name: 'RootCid'
      */
-    readonly itemCategory: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemDescription'
+     *   display name: 'SchemeEntryId'
      */
-    readonly itemDescription: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriorityLevel'
+     *   display name: 'StorageBackend'
      */
-    readonly priorityLevel: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ScheduledRepairDate'
-     */
-    readonly scheduledRepairDate: $PropType['timestamp'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace RepairIntake {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RepairIntake, RepairIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic952Receipt, Isic952Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairIntake.Props = keyof RepairIntake.Props,
-  > = $Osdk.Instance<RepairIntake, OPTIONS, K>;
+    K extends keyof Isic952Receipt.Props = keyof Isic952Receipt.Props,
+  > = $Osdk.Instance<Isic952Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairIntake.Props = keyof RepairIntake.Props,
+    K extends keyof Isic952Receipt.Props = keyof Isic952Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RepairIntake extends $ObjectTypeDefinition {
+export interface Isic952Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RepairIntake';
-  primaryKeyApiName: 'intakeId';
+  apiName: 'Isic952Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RepairIntake.ObjectSet;
-    props: RepairIntake.Props;
-    linksType: RepairIntake.Links;
-    strictProps: RepairIntake.StrictProps;
-    requiredProps: 'intakeId';
-    apiName: 'RepairIntake';
-    description: 'An intake request for a personal or household item brought in for repair, capturing scheduling and item metadata.';
-    displayName: 'Repair Intake Record';
+    objectSet: Isic952Receipt.ObjectSet;
+    props: Isic952Receipt.Props;
+    linksType: Isic952Receipt.Links;
+    strictProps: Isic952Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic952Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-952.';
+    displayName: 'ISIC-952 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface RepairIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intakeRecords: $ObjectMetadata.Link<RepairItem, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic952SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'intakeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +205,39 @@ export interface RepairIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'ReceiptId'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'RepositoryAnchorId'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemCategory'
+       *   display name: 'RootCid'
        */
-      itemCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemDescription'
+       *   display name: 'SchemeEntryId'
        */
-      itemDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityLevel'
+       *   display name: 'StorageBackend'
        */
-      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ScheduledRepairDate'
-       */
-      scheduledRepairDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface RepairIntake extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RepairIntake';
+    rid: 'ri.Isic952Receipt';
     status: 'ACTIVE';
-    titleProperty: 'intakeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RepairIntake = {
+export const Isic952Receipt = {
   type: 'object',
-  apiName: 'RepairIntake',
+  apiName: 'Isic952Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'intakeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RepairIntake',
+    rid: 'ri.Isic952Receipt',
   },
-} satisfies RepairIntake & { internalDoNotUseMetadata: { rid: string } } as RepairIntake;
+} satisfies Isic952Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic952Receipt;
